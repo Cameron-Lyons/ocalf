@@ -5,13 +5,12 @@ let q1_flat_map f lst =
   (* Tail-recursively apply f to each element (f returns a list),
      flatten the results. Maintain order. *)
 
+type 'a tree = Leaf | Node of 'a * 'a tree * 'a tree
+
 let q2_tree_depth tree =
   ???
   (* Compute the depth of a binary tree using CPS to avoid stack overflow.
-     type 'a tree = Leaf | Node of 'a * 'a tree * 'a tree
      Leaf has depth 0. *)
-
-type 'a tree = Leaf | Node of 'a * 'a tree * 'a tree
 
 type event = ..
 type event += Log of string

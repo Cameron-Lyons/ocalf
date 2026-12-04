@@ -3,7 +3,7 @@
 let first_or_default lst default =
   match lst with
   | [] -> default
-  | (x :: _ as whole) -> ??? (* Return the whole list if it starts with 0, otherwise just x *)
+  | (x :: _ as whole) -> ??? (* Return the first element x *)
 
 let () =
   assert (first_or_default [] 99 = 99);
