@@ -1,0 +1,51 @@
+name: Solutions
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  solutions:
+    name: Compile and run solutions
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Latest OCaml 5.x, as a learner following the README would install.
+      # effect_handlers1 uses `effect` patterns in `match`, which need 5.3+.
+      - name: Set up OCaml
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5"
+
+      - name: Install ocamlfind
+        run: opam install --yes ocamlfind
+
+      # Same compile command and time limits as the compile_and_run check in
+      # lib/runner.ml. Each solution is built in its own temporary directory so
+      # compiler output and files written at run time stay out of the checkout.
+      - name: Compile and run every solution
+        run: |
+          failed=0
+          while IFS= read -r -d '' solution; do
+            dir="$(mktemp -d)"
+            cp "$solution" "$dir/"
+            if ! timeout 20 opam exec -- ocamlfind ocamlopt -package str -linkpkg \
+                -o "$dir/solution" "$dir/$(basename "$solution")"; then
+              echo "::error file=$solution::failed to compile"
+              failed=1
+            elif ! (cd "$dir" && timeout 5 ./solution); then
+              echo "::error file=$solution::failed when run"
+              failed=1
+            else
+              echo "ok: $solution"
+            fi
+            rm -rf "$dir"
+          done < <(find solutions -name '*.ml' -print0 | sort -z)
+          exit "$failed"
