@@ -1,4 +1,4 @@
-(* TODO [Medium]: Parse with precedence: * binds tighter than + *)
+(* TODO [Medium]: Parse expressions where * binds tighter than + *)
 
 type expr =
   | Int of int

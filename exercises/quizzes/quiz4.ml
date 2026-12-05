@@ -1,4 +1,4 @@
-(* TODO: Quiz 4 - Strings, Data Structures, and Advanced Types *)
+(* TODO: Complete Quiz 4 on strings, data structures, and advanced types *)
 
 module StringMap = Map.Make(String)
 

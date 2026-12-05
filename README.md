@@ -1,6 +1,6 @@
 # OCalf
 
-An interactive OCaml training course inspired by [rustlings](https://github.com/rust-lang/rustlings).
+OCalf is an interactive OCaml training course inspired by [rustlings](https://github.com/rust-lang/rustlings).
 
 ## Installation
 
@@ -61,31 +61,31 @@ dune exec ocalf -- list --json
 dune exec ocalf -- list --json --json-mode summary
 dune exec ocalf -- list --json --json-mode full
 
-# Watch mode - auto-verify on file changes
+# Watch an exercise and verify on file changes
 dune exec ocalf -- watch next
 
 # Reset an exercise to its original state
 dune exec ocalf -- reset intro1
 ```
 
-## How It Works
+## How it works
 
-1. The exercise manifest (`exercises/info.toml`) uses `schema_version = 3`
-2. Each exercise entry declares `id`, `path`, `topic`, `difficulty`, `hint`, and `check`
-3. Edit an exercise file in `exercises/`
-4. Run `ocalf verify <id|next>` to run that exercise's declared check contract
-5. Progress is stored in `.ocalf-state.toml` with attempts and last result metadata
+1. The exercise manifest (`exercises/info.toml`) uses `schema_version = 3`.
+2. Each exercise entry declares `id`, `path`, `topic`, `difficulty`, `hint`, and `check`.
+3. Edit an exercise file in `exercises/`.
+4. Run `ocalf verify <id|next>` to run that exercise's declared check contract.
+5. OCalf stores progress, attempt counts, and last results in `.ocalf-state.toml`.
 
 ### Check contracts
 
 `check` supports:
-- `compile_and_run` (default OCaml compile + execute behavior)
+- `compile_and_run`, which compiles and runs the OCaml file
 - `command` with `check_command = ["prog", "arg1", ...]`
 
 `check_command` placeholders:
-- `{project_root}` absolute project root
-- `{exercise_id}` exercise id
-- `{exercise_path}` absolute path to the exercise file
+- `{project_root}` expands to the absolute project root.
+- `{exercise_id}` expands to the exercise ID.
+- `{exercise_path}` expands to the absolute path to the exercise file.
 
 ## Topics
 
@@ -147,17 +147,17 @@ OCalf covers 190 exercises across 63 topics:
 | 51 | FFI Interop | 2 |
 | 52 | Parsing and Rewriting | 2 |
 | 53 | Value Restriction | 3 |
-| 54 | Variance + Private Types | 3 |
+| 54 | Variance and Private Types | 3 |
 | 55 | Advanced Modules | 4 |
-| 56 | PPX + Dune | 3 |
-| 57 | Ocamllex + Menhir | 4 |
+| 56 | PPX and Dune | 3 |
+| 57 | Ocamllex and Menhir | 4 |
 | 58 | Async | 3 |
 | 59 | Real FFI (stubs/ctypes) | 3 |
-| 60 | Testing + Property Testing | 3 |
-| 61 | Performance + GC | 3 |
+| 60 | Testing and Property Testing | 3 |
+| 61 | Performance and GC | 3 |
 | -- | Quizzes | 8 |
 
-## Exercise Format
+## Exercise format
 
 Each exercise file contains:
 - A `(* TODO: ... *)` comment explaining the task
@@ -177,11 +177,11 @@ let () =
 
 ## Solutions
 
-Solutions are available in the `solutions/` directory. Try to solve exercises on your own first!
+Reference solutions are in `solutions/`. Try to solve each exercise on your own first.
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit issues or pull requests.
+Open an issue or pull request to contribute.
 
 ## License
 

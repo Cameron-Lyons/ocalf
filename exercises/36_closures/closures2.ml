@@ -19,7 +19,7 @@ let take n gen =
   let rec aux acc i =
     if i >= n then List.rev acc
     else
-      ???  (* Call gen (), match the result: Some v -> recurse, None -> return List.rev acc *)
+      ???  (* Call gen () and match the result: recurse on Some v, or return List.rev acc on None *)
   in
   aux [] 0
 

@@ -1,4 +1,4 @@
-(* TODO: Quiz 2 - Data Structures and Pattern Matching *)
+(* TODO: Complete Quiz 2 on data structures and pattern matching *)
 
 type shape =
   | Circle of float

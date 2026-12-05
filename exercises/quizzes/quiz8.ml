@@ -1,4 +1,4 @@
-(* TODO: Quiz 8 - Value Restriction, Advanced Modules, Parsing, and Property Testing *)
+(* TODO: Complete Quiz 8 on value restriction, advanced modules, parsing, and property testing *)
 
 let make_mapper f = List.map f
 

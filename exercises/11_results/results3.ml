@@ -14,7 +14,7 @@ let () =
     if y = 0 then Error "division by zero"
     else Ok (x / y)
   in
-  let result = ??? in (* Use Result.bind to chain: Ok 10 |> safe_div by 2 *)
+  let result = ??? in (* Use Result.bind to apply safe_div with divisor 2 to Ok 10 *)
   assert (result = Ok 5);
 
   print_endline "Result.map and Result.bind work!"

@@ -10,7 +10,7 @@ let encode_u32_le n =
 
 let decode_u32_le b =
   ???
-  (* Reconstruct with Char.code + shifts from 4 bytes (little-endian). *)
+  (* Reconstruct the value from 4 little-endian bytes using Char.code and bit shifts. *)
 
 let () =
   let n = 0x12AB34CD in
