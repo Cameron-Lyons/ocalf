@@ -13,7 +13,7 @@ let () =
   in
   assert (s2 = "Age: 30");
 
-  let s3 = ???  (* Format: "Height: 1.65" using %f with default precision *)
+  let s3 = ???  (* Format: "Height: 1.650000" using %f with default precision *)
   in
   assert (String.sub s3 0 12 = "Height: 1.65");
 
