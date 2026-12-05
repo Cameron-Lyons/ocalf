@@ -9,7 +9,7 @@ let make_counter () =
 
 let make_accumulator init =
   let total = ref init in
-  let add n = ???  (* Add n to total and return the new total *)
+  let add n = ???  (* Add n to total *)
   in
   let get () = ???  (* Return the current total *)
   in

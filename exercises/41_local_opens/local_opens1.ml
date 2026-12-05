@@ -9,7 +9,7 @@ let scores =
 
 let format_score name =
   ???
-  (* Use let open Printf in ... to format: sprintf "%s: %d" name (find name scores)
+  (* Use let open Printf in ... to format: sprintf "%s: %d" name (StringMap.find name scores)
      Wrap in try/with to return "unknown" for missing names *)
 
 let total =
