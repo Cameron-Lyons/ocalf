@@ -1,4 +1,4 @@
-(* TODO: Use Buffer for efficient string building *)
+(* TODO: Use Buffer to build strings incrementally *)
 
 let () =
   let buf = Buffer.create 16 in

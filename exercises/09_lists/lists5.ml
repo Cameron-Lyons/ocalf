@@ -1,4 +1,4 @@
-(* TODO: Use list operations: append, concat, rev *)
+(* TODO: Append, concatenate, and reverse lists *)
 
 let () =
   let a = [1; 2] in

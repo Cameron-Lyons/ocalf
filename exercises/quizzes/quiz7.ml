@@ -1,4 +1,4 @@
-(* TODO: Quiz 7 - Tail Recursion, CPS, Extensible Variants, and Monads *)
+(* TODO: Complete Quiz 7 on tail recursion, CPS, extensible variants, and monads *)
 
 let q1_flat_map f lst =
   ???

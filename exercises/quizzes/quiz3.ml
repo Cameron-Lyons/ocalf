@@ -1,4 +1,4 @@
-(* TODO: Quiz 3 - Modules and Higher-Order Programming *)
+(* TODO: Complete Quiz 3 on modules and higher-order programming *)
 
 module Calculator = struct
   let add x y = ???  (* Add x and y *)
@@ -18,7 +18,7 @@ let q3_compose f g x =
   ???  (* Return f(g(x)) *)
 
 let q4_pipeline x =
-  x |> ???  (* Use pipeline to: add 1, multiply by 2, subtract 3 *)
+  x |> ???  (* Use |> to add 1, multiply by 2, and subtract 3 *)
 
 module type Stringify = sig
   type t

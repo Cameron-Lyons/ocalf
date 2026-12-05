@@ -11,7 +11,7 @@ let () =
   assert (still_none = None);
 
   let safe_div x y = if y = 0 then None else Some (x / y) in
-  let result = ??? in (* Use Option.bind to chain: Some 10 |> safe_div by 2 *)
+  let result = ??? in (* Use Option.bind to apply safe_div with divisor 2 to Some 10 *)
   assert (result = Some 5);
 
   print_endline "Option.map and Option.bind work!"

@@ -25,7 +25,7 @@ let () =
   let t_total = add_qty t1 t2 in
   assert (get_value t_total = 8.0);
 
-  (* The following would not compile - type safety!
-     let _ = add_qty d1 t1  (* Error: meters <> seconds *) *)
+  (* The following would not compile because meters and seconds are different types:
+     let _ = add_qty d1 t1 *)
 
   print_endline "Phantom types work!"

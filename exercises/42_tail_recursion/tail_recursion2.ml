@@ -16,7 +16,7 @@ let partition pred lst =
 let filter_map f lst =
   ???
   (* Tail-recursively apply f to each element.
-     f returns an option - keep Some values, discard None.
+     f returns an option; keep Some values and discard None.
      Maintain original order. *)
 
 let () =

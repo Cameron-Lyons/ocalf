@@ -10,7 +10,7 @@ let () =
   assert (not (IntSet.mem 4 set));
   assert (IntSet.cardinal set = 3);
 
-  let map = ??? in (* Create an empty StringMap, then add "a" -> 1 and "b" -> 2 *)
+  let map = ??? in (* Create an empty StringMap, then add "a" with value 1 and "b" with value 2 *)
   assert (StringMap.find "a" map = 1);
   assert (StringMap.find "b" map = 2);
 
