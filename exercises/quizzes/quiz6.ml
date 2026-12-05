@@ -1,4 +1,4 @@
-(* TODO: Quiz 6 - Closures, Applicatives, Data Structures, and Types *)
+(* TODO: Complete Quiz 6 on closures, applicatives, data structures, and types *)
 
 let q1_make_multiplier n =
   ???  (* Return a closure that multiplies its argument by n *)

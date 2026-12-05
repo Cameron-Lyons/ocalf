@@ -628,7 +628,7 @@ let verify_cmd =
   Cmd.v info Term.(const run_verify $ json_flag $ target_arg)
 
 let hint_cmd =
-  let doc = "Show hint for an exercise" in
+  let doc = "Show a hint for an exercise" in
   let info = Cmd.info "hint" ~doc in
   Cmd.v info Term.(const run_hint $ json_flag $ target_arg)
 
@@ -638,12 +638,12 @@ let list_cmd =
   Cmd.v info Term.(const run_list $ json_flag $ list_json_mode_arg)
 
 let reset_cmd =
-  let doc = "Reset an exercise to original state" in
+  let doc = "Reset an exercise to its original state" in
   let info = Cmd.info "reset" ~doc in
   Cmd.v info Term.(const run_reset $ json_flag $ target_arg)
 
 let watch_cmd =
-  let doc = "Watch mode - auto-verify on file changes" in
+  let doc = "Watch an exercise and verify on file changes" in
   let info = Cmd.info "watch" ~doc in
   Cmd.v info Term.(const run_watch $ json_flag $ target_arg)
 

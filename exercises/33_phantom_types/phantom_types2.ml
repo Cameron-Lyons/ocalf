@@ -14,7 +14,7 @@ let unlock : locked door -> unlocked door = fun (Door name) ->
   ???  (* Return an unlocked Door with the same name *)
 
 let open_door : unlocked door -> string = fun (Door name) ->
-  ???  (* Return name ^ " is open" - only works on unlocked doors! *)
+  ???  (* Return name ^ " is open". This only works on unlocked doors. *)
 
 let door_name : type a. a door -> string = fun (Door name) ->
   ???  (* Return the door name regardless of lock state *)

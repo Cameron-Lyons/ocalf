@@ -1,4 +1,4 @@
-(* TODO: Quiz 1 - Variables, Functions, and Conditionals *)
+(* TODO: Complete Quiz 1 on variables, functions, and conditionals *)
 
 let q1_variable = ???  (* Bind the string "OCaml" to this variable *)
 

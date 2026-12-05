@@ -5,7 +5,7 @@ let double x = x * 2
 let square x = x * x
 
 let () =
-  let result1 = ???  (* Use |> to compute: 5 -> add1 -> double -> square = 144 *)
+  let result1 = ???  (* Use |> to pipe 5 through add1, double, and square to get 144 *)
   assert (result1 = 144);
 
   let result2 = ???  (* Use @@ to compute: square (double (add1 2)) = 36 *)

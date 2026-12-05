@@ -1,4 +1,4 @@
-(* TODO [Hard]: Capture basic runtime + GC allocation metrics for a computation *)
+(* TODO [Hard]: Capture runtime and GC allocation metrics for a computation *)
 
 type metrics =
   {

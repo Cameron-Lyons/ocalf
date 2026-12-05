@@ -1,4 +1,4 @@
-(* TODO: Use set operations: union, intersection, difference *)
+(* TODO: Compute set union, intersection, and difference *)
 
 module IntSet = Set.Make(Int)
 

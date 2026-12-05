@@ -1,4 +1,4 @@
-(* TODO: Quiz 5 - Sets, Objects, Bytes, and Error Handling *)
+(* TODO: Complete Quiz 5 on sets, objects, bytes, and error handling *)
 
 module IntSet = Set.Make(Int)
 
