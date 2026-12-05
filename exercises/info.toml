@@ -56,10 +56,10 @@ topic = "01_variables"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-OCaml allows shadowing - you can rebind a name to a new value:
+OCaml allows shadowing, so you can rebind a name to a new value:
   let x = 5
   let x = x + 1  (* x is now 6 *)
-This creates a new binding, it doesn't mutate the original.
+This creates a new binding instead of mutating the original.
 """
 
 [[exercise]]
@@ -107,7 +107,7 @@ topic = "02_functions"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Labeled arguments use ~ prefix:
+Labeled arguments use a `~` prefix:
   let greet ~name ~age = ...
 Call with: greet ~name:"Alice" ~age:30
 Or with punning: let name = "Alice" in greet ~name ~age:30
@@ -120,7 +120,7 @@ topic = "02_functions"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Optional arguments use ? prefix and provide defaults:
+Optional arguments use a `?` prefix and can have default values:
   let greet ?(greeting="Hello") name = greeting ^ ", " ^ name
 Call with: greet "Alice"  (* uses default *)
 Or: greet ~greeting:"Hi" "Bob"
@@ -133,7 +133,7 @@ topic = "02_functions"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Partial application: apply some arguments to get a new function:
+Partial application applies some arguments to produce a new function:
   let add x y = x + y
   let add5 = add 5  (* add5 is a function that adds 5 *)
   add5 3  (* returns 8 *)
@@ -185,7 +185,7 @@ check = "compile_and_run"
 hint = """
 OCaml's primitive types:
 - int: 42, -5
-- float: 3.14, 2.0 (note: use 2.0, not 2.)
+- float: 3.14, 2.0 (write 2.0, not 2.)
 - bool: true, false
 - char: 'a', 'Z', '\\n'
 """
@@ -375,7 +375,7 @@ topic = "07_variants"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Polymorphic variants use backtick prefix:
+Polymorphic variants use a backtick prefix:
   let color = `Red
   let status = `Ok 42 | `Error "oops"
 They don't need predefined type declarations.
@@ -464,7 +464,7 @@ check = "compile_and_run"
 hint = """
 Lists are created with []:
   let numbers = [1; 2; 3]
-Note: use semicolons, not commas!
+Use semicolons, not commas.
 The :: operator prepends: 0 :: [1; 2]  (* [0; 1; 2] *)
 """
 
@@ -503,10 +503,10 @@ topic = "09_lists"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-List.fold_left accumulates from left:
+List.fold_left accumulates from left to right:
   List.fold_left (+) 0 [1; 2; 3]  (* 6 *)
   List.fold_left (fun acc x -> x :: acc) [] [1; 2; 3]  (* [3; 2; 1] *)
-List.fold_right goes from right (less efficient).
+List.fold_right accumulates from right to left and is not tail-recursive.
 """
 
 [[exercise]]
@@ -670,9 +670,9 @@ topic = "12_modules"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Abstract types hide implementation:
+Abstract types hide their implementation:
   module type Stack = sig
-    type 'a t  (* abstract - users can't see implementation *)
+    type 'a t  (* abstract; callers cannot see the representation *)
     val empty : 'a t
     val push : 'a -> 'a t -> 'a t
   end
@@ -791,9 +791,9 @@ difficulty = "beginner"
 check = "compile_and_run"
 hint = """
 Composition operators:
-- |> (pipe): x |> f is same as f x
+- |> (pipe): x |> f is the same as f x
   5 |> add 1 |> mul 2  (* (5 + 1) * 2 = 12 *)
-- @@ (application): f @@ g @@ x is same as f (g x)
+- @@ (application): f @@ g @@ x is the same as f (g x)
   print_endline @@ string_of_int @@ 5 + 3
 """
 
@@ -817,11 +817,12 @@ topic = "14_higher_order"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Currying: multi-argument functions are really chained single-argument functions.
+Multi-argument functions in OCaml are curried, meaning they are chained single-argument functions.
+For example:
   let add x y = x + y
-Is equivalent to:
+This is equivalent to:
   let add = fun x -> fun y -> x + y
-So `add 5` returns a function waiting for y.
+Calling `add 5` returns a function that expects `y`.
 """
 
 [[exercise]]
@@ -858,10 +859,10 @@ topic = "15_recursion"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Tail recursion: the recursive call is the last operation.
-Non-tail (stack overflow risk):
+In a tail-recursive function, the recursive call is the last operation.
+Non-tail-recursive (grows the call stack):
   let rec sum = function [] -> 0 | x :: xs -> x + sum xs
-Tail-recursive (efficient):
+Tail-recursive (runs in constant stack space):
   let sum lst =
     let rec aux acc = function
       | [] -> acc
@@ -914,7 +915,7 @@ topic = "16_refs"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Use refs sparingly - prefer immutable values.
+Use refs sparingly and prefer immutable values.
 Good uses for refs:
 - Caching/memoization
 - Counters for unique IDs
@@ -1027,7 +1028,7 @@ topic = "18_arrays"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Arrays are mutable - update elements with <-:
+Arrays are mutable. Update elements with <-:
   let arr = [| 1; 2; 3 |]
   arr.(0) <- 10  (* set first element to 10 *)
 """
@@ -1068,7 +1069,7 @@ topic = "19_imperative"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-While loops repeat until condition is false:
+While loops repeat until the condition is false:
   while !counter < 10 do
     counter := !counter + 1
   done
@@ -1177,12 +1178,12 @@ difficulty = "beginner"
 check = "compile_and_run"
 hint = """
 Printf format specifiers:
-  %05d  - pad with zeros to 5 digits
-  %.2f  - 2 decimal places
-  %10d  - right-align in 10 chars
-  %-5s  - left-align in 5 chars
-  %x    - hexadecimal
-  %X    - uppercase hex
+- `%05d` pads an integer with leading zeros to 5 digits.
+- `%.2f` formats a float with 2 decimal places.
+- `%10d` right-aligns an integer in 10 characters.
+- `%-5s` left-aligns a string in 5 characters.
+- `%x` formats an integer in lowercase hexadecimal.
+- `%X` formats an integer in uppercase hexadecimal.
 """
 
 [[exercise]]
@@ -1196,7 +1197,7 @@ Basic String module functions:
   String.length "abc"  (* 3 *)
   String.uppercase_ascii "hi"  (* "HI" *)
   String.lowercase_ascii "HI"  (* "hi" *)
-  String.sub "hello" 1 3  (* "ell" - start at index 1, take 3 chars *)
+  String.sub "hello" 1 3  (* "ell", index 1, length 3 *)
   String.get "abc" 0  (* 'a' *)
 """
 
@@ -1207,7 +1208,7 @@ topic = "23_strings"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Buffer is used for efficient string building:
+Use Buffer to build strings without repeated copying:
   let buf = Buffer.create 16 in
   Buffer.add_string buf "hello";
   Buffer.add_char buf '!';
@@ -1356,7 +1357,7 @@ Map folding and conversion:
   StringMap.fold (fun key value acc -> ...) map init
   StringMap.bindings map  (* list of (key, value) pairs *)
   StringMap.union (fun key v1 v2 -> Some ...) m1 m2  (* merge maps *)
-Note: fold iterates in key order (ascending).
+StringMap.fold iterates in ascending key order.
 """
 
 [[exercise]]
@@ -1366,7 +1367,7 @@ topic = "27_polymorphic_variants"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Polymorphic variants use backtick prefix:
+Polymorphic variants use a backtick prefix:
   `Red, `Green, `Blue
 They don't need type declarations:
   let f = function
@@ -1402,7 +1403,7 @@ Polymorphic variants can carry data:
   `Circle 5.0
   `Rect (3.0, 4.0)
   `Point
-Match them just like regular variants:
+Match them like regular variants:
   match shape with
   | `Circle r -> ...
   | `Rect (w, h) -> ...
@@ -1415,7 +1416,7 @@ topic = "28_gadt"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-GADTs (Generalized Algebraic Data Types) encode type info in constructors:
+GADTs (Generalized Algebraic Data Types) encode type information in constructors:
   type _ expr =
     | Int : int -> int expr
     | Bool : bool -> bool expr
@@ -1642,7 +1643,7 @@ Phantom types can encode state machines:
   type _ door = Door : string -> _ door
   let lock : unlocked door -> locked door = ...
   let open_door : unlocked door -> string = ...
-Only unlocked doors can be opened - enforced at compile time!
+The type checker allows opening only unlocked doors.
 """
 
 [[exercise]]
@@ -1684,11 +1685,10 @@ topic = "35_error_handling"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Convert between error strategies:
-  Option -> Result: match opt with Some x -> Ok x | None -> Error msg
-  Result -> Option: match res with Ok x -> Some x | Error _ -> None
-  Safe parsing: int_of_string_opt returns an option
-Use pattern matching on each type to convert.
+Convert between Option and Result with pattern matching:
+- Option to Result: `match opt with Some x -> Ok x | None -> Error msg`
+- Result to Option: `match res with Ok x -> Some x | Error _ -> None`
+Use `int_of_string_opt` to parse integers into an option without raising.
 """
 
 [[exercise]]
@@ -1705,7 +1705,7 @@ Chain error-prone operations with let*:
     let* n = check_positive n in
     Ok n
 Each let* short-circuits on Error.
-For lists: fold with let* to accumulate results.
+For lists, fold with let* to accumulate results.
 """
 
 [[exercise]]
@@ -1838,7 +1838,7 @@ topic = "39_format"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Format.asprintf formats strings (like Printf.sprintf but more powerful):
+Format.asprintf formats strings and supports custom %a pretty-printers:
   Format.asprintf "Hello, %s!" "world"
   Format.asprintf "%d + %d = %d" 2 3 5
 For lists, use %a with Format.pp_print_list:
@@ -1855,7 +1855,7 @@ topic = "39_format"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Write custom pretty printers with type: Format.formatter -> 'a -> unit
+Custom pretty-printers have type Format.formatter -> 'a -> unit:
   let pp_point fmt p =
     Format.fprintf fmt "(%.1f, %.1f)" p.x p.y
 Use %a to embed custom printers:
@@ -1960,7 +1960,7 @@ The accumulator pattern makes recursion tail-recursive:
       | _ :: tl -> aux (acc + 1) tl
     in aux 0 lst
 The recursive call is the last operation (tail position).
-For map, accumulate results reversed, then List.rev at the end.
+For map, accumulate results in reverse order and call List.rev at the end.
 """
 
 [[exercise]]
@@ -1975,7 +1975,7 @@ Tail-recursive flatten:
     | [] -> List.rev acc
     | [] :: rest -> aux acc rest
     | (x :: xs) :: rest -> aux (x :: acc) (xs :: rest)
-For partition: maintain two accumulators (yes, no), reverse both at the end.
+For partition, maintain two accumulators (yes and no) and reverse both at the end.
 """
 
 [[exercise]]
@@ -2034,7 +2034,7 @@ In CPS, every function takes an extra argument `k` (the continuation):
   let add_cps x y k = k (x + y)
 Chain operations by nesting continuations:
   add_cps 2 3 (fun sum -> mul_cps sum 4 (fun result -> ...))
-For fold_cps: f takes acc, element, and a continuation.
+For fold_cps, f takes the accumulator, the element, and a continuation.
 """
 
 [[exercise]]
@@ -2050,7 +2050,7 @@ CPS enables early exit and backtracking:
     | [] -> on_missing ()
     | x :: xs -> if pred x then on_found x
                  else find_cps pred xs ~on_found ~on_missing
-For trees: search left, with on_missing continuing to search right.
+For trees, search the left subtree first and pass a continuation in on_missing to search the right subtree.
 """
 
 [[exercise]]
@@ -2079,7 +2079,7 @@ Extensible variants work with GADTs:
   type _ command = ..
   type _ command += Get : string -> string option command
   type _ command += Set : string * string -> unit command
-Handle commands with a record of polymorphic function:
+Handle commands with a record containing a polymorphic function:
   type handler = { handle : 'a. 'a command -> 'a option }
 """
 
@@ -2247,7 +2247,7 @@ Override methods with `method!` and call parent implementation via `super`:
     inherit parent as super
     method! m x = super#m (transform x)
   end
-Useful for adding behavior (fees, logging, checks) while reusing base logic.
+This adds behavior (such as fees, logging, or checks) while reusing the parent class logic.
 """
 
 [[exercise]]
@@ -2289,10 +2289,10 @@ topic = "52_parsing_rewriting"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-A tiny parser pipeline has three phases:
-1) tokenize (string -> token list)
-2) parse (token list -> AST)
-3) rewrite/optimize (AST -> AST)
+This parser pipeline has three phases:
+1) tokenize a string into a token list
+2) parse a token list into an AST
+3) rewrite and optimize the AST
 Constant folding pattern:
   Add (Int x, Int y) -> Int (x + y)
 """
@@ -2319,7 +2319,7 @@ topic = "53_value_restriction"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Partially applied functions can hit value restriction and become weakly polymorphic.
+Partially applied functions can hit the value restriction and become weakly polymorphic.
 Eta-expand to regain polymorphism:
   let f xs = partial xs
 Your result should work on both int lists and string lists.
@@ -2332,7 +2332,7 @@ topic = "53_value_restriction"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Use a polymorphic record field for a truly generic value:
+Use a polymorphic record field for a generic value:
   type poly = { run : 'a. 'a -> 'a }
 Then build the identity implementation.
 """
@@ -2440,8 +2440,8 @@ topic = "56_ppx_dune"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-This scaffold imitates what a deriving PPX often generates.
-Write a deterministic pretty-printer for the record shape requested by asserts.
+This exercise imitates what a deriving PPX generates.
+Write a deterministic pretty-printer for the record shape checked by the assertions.
 """
 
 [[exercise]]
@@ -2451,9 +2451,9 @@ topic = "56_ppx_dune"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Model the idea behind inline tests with a tiny helper:
-- pass means no exception
-- fail means raise with a useful message
+Model inline tests with a small helper:
+- A passing test returns without raising.
+- A failing test raises an exception with a failure message.
 """
 
 [[exercise]]
@@ -2475,12 +2475,11 @@ topic = "57_ocamllex_menhir"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Tokenizer step: map lexemes to tokens.
-For this scaffold:
-- '+' -> PLUS
-- '*' -> STAR
-- '(' and ')' -> paren tokens
-- decimal text -> INT (int_of_string ...)
+Map each lexeme to a token:
+- `'+'` becomes `PLUS`
+- `'*'` becomes `STAR`
+- `'('` and `')'` become `LPAREN` and `RPAREN`
+- decimal digits become `INT (int_of_string ...)`
 """
 
 [[exercise]]
@@ -2490,11 +2489,11 @@ topic = "57_ocamllex_menhir"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Parser step: build precedence with recursive descent:
-- factor: ints and parenthesized expressions
-- term: chain STAR
-- expr: chain PLUS
-`*` should bind tighter than `+`.
+Build operator precedence with recursive descent:
+- `factor` parses integers and parenthesized expressions.
+- `term` chains `STAR`.
+- `expr` chains `PLUS`.
+`*` binds tighter than `+`.
 """
 
 [[exercise]]
@@ -2520,7 +2519,7 @@ Compose a tiny pipeline:
 2) parse tokens
 3) rewrite/fold constants
 4) evaluate
-Use `|>` for readable left-to-right flow.
+Use `|>` to pass each stage's output to the next from left to right.
 """
 
 [[exercise]]
@@ -2554,10 +2553,10 @@ topic = "58_async"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Cancellation gates execution:
-- cancelled token -> Error "cancelled"
-- active token -> keep evaluating
-Thread the token through bind to short-circuit safely.
+Cancellation stops further execution:
+- A cancelled token returns `Error "cancelled"`.
+- An active token continues evaluation.
+Thread the token through `bind` to short-circuit when cancelled.
 """
 
 [[exercise]]
@@ -2659,7 +2658,7 @@ topic = "61_performance_gc"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-Collect lightweight performance metrics:
+Collect performance metrics:
 - CPU time with `Sys.time`
 - allocation deltas from `Gc.quick_stat`
 Return them in a metrics record.
@@ -2672,7 +2671,7 @@ topic = "quizzes"
 difficulty = "beginner"
 check = "compile_and_run"
 hint = """
-This quiz covers the new advanced tracks from topics 53-61.
+This quiz covers topics 53 to 61.
 Review:
 - Value restriction and eta-expansion for polymorphism
 - First-class modules and folds over module packs

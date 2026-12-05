@@ -14,7 +14,7 @@ let check_max max n =
   ???  (* Return Ok n if n <= max, otherwise Error "exceeds maximum" *)
 
 let validate_age s =
-  ???  (* Use let* to chain: parse_int, check_positive, check_max 150 *)
+  ???  (* Use let* to chain parse_int, check_positive, and check_max 150 *)
 
 let validate_all inputs =
   ???  (* Use List.fold_left to validate each input, collecting Ok values into a list.

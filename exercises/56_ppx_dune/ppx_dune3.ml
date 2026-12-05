@@ -1,4 +1,4 @@
-(* TODO [Hard]: Render a realistic Dune library stanza with optional PPX and inline tests *)
+(* TODO [Hard]: Render a Dune library stanza with optional PPX and inline tests *)
 
 type library =
   {

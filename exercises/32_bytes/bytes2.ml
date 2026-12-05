@@ -7,7 +7,7 @@ let () =
   ???;  (* Use Bytes.blit to copy 5 bytes from src starting at index 7 into dest at index 0 *)
   assert (Bytes.to_string dest = "world");
 
-  let sub = ???  (* Use Bytes.sub_string to extract bytes 0-4 from src as a string *)
+  let sub = ???  (* Use Bytes.sub_string to extract bytes 0 to 4 from src as a string *)
   in
   assert (sub = "Hello");
 
@@ -15,7 +15,7 @@ let () =
   in
   assert (Bytes.to_string cat = "foobar");
 
-  let init = ???  (* Use Bytes.init to create 5 bytes where byte i is Char.chr (65 + i), i.e. "ABCDE" *)
+  let init = ???  (* Use Bytes.init to create 5 bytes where byte i is Char.chr (65 + i), producing "ABCDE" *)
   in
   assert (Bytes.to_string init = "ABCDE");
 

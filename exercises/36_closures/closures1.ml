@@ -1,4 +1,4 @@
-(* TODO: Understand closures - functions that capture their environment *)
+(* TODO: Write closures that capture their environment *)
 
 let make_greeting prefix =
   ???  (* Return a function that takes a name and returns "prefix, name!" *)

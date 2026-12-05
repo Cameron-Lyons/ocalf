@@ -5,11 +5,11 @@ module StringMap = Map.Make(String)
 let () =
   let m = ???  (* Create an empty StringMap using StringMap.empty *)
   in
-  let m = ???  (* Add "alice" -> 30 using StringMap.add *)
+  let m = ???  (* Add "alice" with value 30 using StringMap.add *)
   in
-  let m = ???  (* Add "bob" -> 25 *)
+  let m = ???  (* Add "bob" with value 25 *)
   in
-  let m = ???  (* Add "carol" -> 35 *)
+  let m = ???  (* Add "carol" with value 35 *)
   in
 
   let alice_age = ???  (* Find "alice" using StringMap.find *)
