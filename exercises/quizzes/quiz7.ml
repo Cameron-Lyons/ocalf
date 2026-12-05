@@ -7,9 +7,10 @@ let q1_flat_map f lst =
 
 type 'a tree = Leaf | Node of 'a * 'a tree * 'a tree
 
-let q2_tree_depth tree =
+let rec q2_tree_depth tree k =
   ???
-  (* Compute the depth of a binary tree using CPS to avoid stack overflow.
+  (* Compute the depth of a binary tree using CPS to avoid stack overflow:
+     pass the depth to the continuation k instead of returning it.
      Leaf has depth 0. *)
 
 type event = ..
