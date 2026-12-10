@@ -1,0 +1,19 @@
+name: Check CodeQL pins
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  check:
+    name: CodeQL major pins
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Verify CodeQL Actions use major-version pins
+        run: ./scripts/check-codeql-pins.sh
