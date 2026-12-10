@@ -7,3 +7,4 @@ _build/
 *.cmx
 *.o
 .ocalf-progress
+.ocalf-state.toml
