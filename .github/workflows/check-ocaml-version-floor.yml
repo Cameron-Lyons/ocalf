@@ -1,0 +1,19 @@
+name: Check OCaml version floor
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  check:
+    name: OCaml 5.3 floor
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Verify OCaml package floor is 5.3+
+        run: ./scripts/check-ocaml-version-floor.sh

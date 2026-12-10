@@ -9,7 +9,7 @@ homepage: "https://github.com/Cameron-Lyons/ocalf"
 doc: "https://github.com/Cameron-Lyons/ocalf"
 bug-reports: "https://github.com/Cameron-Lyons/ocalf/issues"
 depends: [
-  "ocaml" {>= "4.14"}
+  "ocaml" {>= "5.3"}
   "dune" {>= "3.0"}
   "toml"
   "cmdliner" {>= "1.1.0"}

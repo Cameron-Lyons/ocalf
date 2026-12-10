@@ -6,7 +6,7 @@ OCalf is an interactive OCaml training course inspired by [rustlings](https://gi
 
 ### Prerequisites
 
-You need OCaml and opam installed. On most systems:
+You need OCaml 5.3+ and opam installed. OCaml 5.3 is required for effect handlers and domains used later in the course. On most systems:
 
 ```bash
 # macOS

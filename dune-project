@@ -20,7 +20,7 @@
  (synopsis "An OCaml training course")
  (description "A rustlings-style interactive learning course for OCaml")
  (depends
-  (ocaml (>= 4.14))
+  (ocaml (>= 5.3))
   dune
   toml
   (cmdliner (>= 1.1.0))
