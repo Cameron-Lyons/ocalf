@@ -1,0 +1,19 @@
+name: Check GitHub URLs
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  check:
+    name: GitHub owner URLs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Verify GitHub URLs use Cameron-Lyons/ocalf
+        run: ./scripts/check-github-urls.sh
