@@ -1,0 +1,19 @@
+name: Check state gitignore
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  check:
+    name: State file gitignore
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Verify .ocalf-state.toml is gitignored
+        run: ./scripts/check-state-gitignore.sh
