@@ -5,9 +5,9 @@ description: "A rustlings-style interactive learning course for OCaml"
 maintainer: ["Cameron Lyons"]
 authors: ["Cameron Lyons"]
 license: "MIT"
-homepage: "https://github.com/cameronlyons/ocalf"
-doc: "https://github.com/cameronlyons/ocalf"
-bug-reports: "https://github.com/cameronlyons/ocalf/issues"
+homepage: "https://github.com/Cameron-Lyons/ocalf"
+doc: "https://github.com/Cameron-Lyons/ocalf"
+bug-reports: "https://github.com/Cameron-Lyons/ocalf/issues"
 depends: [
   "ocaml" {>= "4.14"}
   "dune" {>= "3.0"}
@@ -30,4 +30,4 @@ build: [
     "@doc" {with-doc}
   ]
 ]
-dev-repo: "git+https://github.com/cameronlyons/ocalf.git"
+dev-repo: "git+https://github.com/Cameron-Lyons/ocalf.git"

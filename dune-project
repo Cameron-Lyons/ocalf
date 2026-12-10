@@ -5,7 +5,7 @@
 (generate_opam_files true)
 
 (source
- (github cameronlyons/ocalf))
+ (github Cameron-Lyons/ocalf))
 
 (authors "Cameron Lyons")
 
@@ -13,7 +13,7 @@
 
 (license MIT)
 
-(documentation https://github.com/cameronlyons/ocalf)
+(documentation https://github.com/Cameron-Lyons/ocalf)
 
 (package
  (name ocalf)

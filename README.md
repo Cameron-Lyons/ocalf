@@ -26,7 +26,7 @@ opam init
 
 ```bash
 # Clone the repository
-git clone https://github.com/cameronlyons/ocalf.git
+git clone https://github.com/Cameron-Lyons/ocalf.git
 cd ocalf
 
 # Install dependencies
